@@ -10,6 +10,13 @@ son style : aucune feuille de style séparée n'est nécessaire. Il reste
 volontairement léger : un `<textarea>`, un bouton, une zone de résultat et une
 zone de sortie standard, sans CodeMirror ni dépendance externe.
 
+!!! note "Attribution IA"
+
+    Ce composant a été développé par **DeepSeek V4.1 Flash**
+    (`verda/deepseek-4-1-flash-1017`) via **OpenCode**, en mode Code. Voir
+    [Reproductibilité](reproducibility.md) pour les commits, la spécification et
+    les commandes de reproduction.
+
 ## Démonstration
 
 <velisp-repl>

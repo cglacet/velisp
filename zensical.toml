@@ -17,6 +17,7 @@ nav = [
   { "Interpréteur embarqué" = "embed.md" },
   { "Bac à sable" = "sandbox.md" },
   { "Développement" = "development.md" },
+  { "Reproductibilité" = "reproducibility.md" },
 ]
 
 [project.theme]

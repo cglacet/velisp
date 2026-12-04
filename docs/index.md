@@ -13,6 +13,15 @@ L'objectif est de pouvoir exécuter du code AutoLISP dans une page web, par
 exemple pour tester des accesseurs générés par
 [jsonschema-to-autolisp](https://cglacet.github.io/jsonschema_to_autolisp/).
 
+!!! warning "Avertissement IA"
+
+    Les ajouts récents du fork — composant `<velisp-repl>`, sortie standard,
+    préchargement, worker embarqué et correctifs de navigation — ont été
+    réalisés par **DeepSeek V4.1 Flash** (`verda/deepseek-4-1-flash-1017`) via
+    **OpenCode**, en mode Code, puis relus par le mainteneur. La spécification,
+    les commits et les commandes de reproduction sont dans
+    [Reproductibilité](reproducibility.md).
+
 ## Ce que contient le fork
 
 - un bundle `dist/velisp.min.js` autonome ;

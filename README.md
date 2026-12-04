@@ -13,6 +13,11 @@ run DCL dialogs just like regular applications on Windows, MacOS and Linux.
 This fork adds a browser and Web Worker build of VeLisp. The documentation is
 published at <https://cglacet.github.io/velisp/>.
 
+> **AI notice** — The browser embed component and its documentation were
+> produced by **DeepSeek V4.1 Flash** (`verda/deepseek-4-1-flash-1017`) via
+> **OpenCode**, in Code mode. Commits, specification, and reproduction commands
+> are documented in [`docs/reproducibility.md`](docs/reproducibility.md).
+
 ```bash
 npm ci --prefix browser
 npm --prefix browser run build
