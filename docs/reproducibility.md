@@ -30,6 +30,8 @@ d'exécution :
 | `6dc5994` | Initialisation de la sandbox et du composant après navigation instantanée |
 | `3f33bf6` | Documentation de l'initialisation avec `navigation.instant` |
 | `fefae8f` | Worker embarqué en Blob et chargement des assets par URL |
+| `76ad3d4` | Attribution IA et cette spécification |
+| `320259b` | Nom d'artefact Pages unique pour les redéploiements |
 
 ## Spécification du composant
 
@@ -107,8 +109,8 @@ Prérequis : Node.js 22, Python 3.13 et `uv`.
 git clone https://github.com/cglacet/velisp.git
 cd velisp
 git checkout master
-# Pour figer les fonctionnalités décrites ici :
-# git checkout fefae8f
+# Pour figer le dernier commit décrit ici :
+# git checkout 320259b
 
 npm ci --prefix browser
 npm --prefix browser run build
