@@ -13,6 +13,10 @@
 
 const SCRIPT_URL = document.currentScript?.src || "";
 const BASE_URL = SCRIPT_URL || document.baseURI;
+const WORKER_SOURCE =
+  typeof __VELISP_EMBED_WORKER_SOURCE__ === "string"
+    ? __VELISP_EMBED_WORKER_SOURCE__
+    : "";
 const STYLE_ID = "velisp-repl-styles";
 const RUN_TIMEOUT = 6000;
 
@@ -354,13 +358,31 @@ class VelispRepl extends HTMLElement {
     if (this._worker) {
       return this._worker;
     }
-    const worker = new Worker(this.workerUrl());
+    const worker = this.createWorker();
     worker.addEventListener("message", (event) => this.receive(event));
     worker.addEventListener("error", (event) => {
       this.fail(event.message || "Le worker VeLisp a échoué.");
     });
     this._worker = worker;
     return worker;
+  }
+
+  createWorker() {
+    if (this.getAttribute("data-worker")) {
+      return new Worker(this.workerUrl());
+    }
+    if (WORKER_SOURCE) {
+      try {
+        const blob = new Blob([WORKER_SOURCE], {type: "text/javascript"});
+        const url = URL.createObjectURL(blob);
+        const worker = new Worker(url);
+        URL.revokeObjectURL(url);
+        return worker;
+      } catch {
+        // Blob workers may be blocked by CSP; use the external worker file.
+      }
+    }
+    return new Worker(this.workerUrl());
   }
 
   receive(event) {

@@ -21,8 +21,8 @@ interpreter.eval('(+ x 2)')
 
 The build also writes `dist/velisp-embed.js` and
 `dist/velisp-embed-worker.js`, a drop-in `<velisp-repl>` component for
-documentation pages. Copy those files and `velisp.min.js` next to each other,
-load `velisp-embed.js`, and use:
+documentation pages. Copy `velisp-embed.js` and `velisp.min.js` next to each
+other, load `velisp-embed.js`, and use:
 
 ```html
 <velisp-repl>
@@ -32,11 +32,12 @@ load `velisp-embed.js`, and use:
 </velisp-repl>
 ```
 
-The component injects its own CSS, creates a worker on first run, and keeps
-the expression result and standard output in separate panels. Files listed in
-`data-preload` are fetched and evaluated before the code. See
-[`docs/embed.md`](../docs/embed.md) for the Zensical configuration and
-options.
+The component injects its own CSS, embeds its worker in a Blob, and keeps the
+expression result and standard output in separate panels. Files listed in
+`data-preload` are fetched and evaluated before the code.
+`dist/velisp-embed-worker.js` is only needed as an external fallback when a CSP
+forbids `blob:` workers. See [`docs/embed.md`](../docs/embed.md) for the Zensical
+configuration, URL-based loading, and options.
 
 Open `browser/demo.html` through a static HTTP server to try it.
 

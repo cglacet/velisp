@@ -56,6 +56,8 @@ const embedBanner = `/*! VeLisp embeddable interpreter | GPL-3.0-or-later
  * Source: https://github.com/cglacet/velisp
  */`
 
+const embedWorkerSource = readFileSync(join(here, 'embed-worker.js'), 'utf8')
+
 function options(minify, outfile) {
   return {
     entryPoints: [join(here, 'entry.js')],
@@ -105,6 +107,9 @@ await build({
   minify: true,
   outfile: join(dist, 'velisp-embed.js'),
   banner: {js: embedBanner},
+  define: {
+    __VELISP_EMBED_WORKER_SOURCE__: JSON.stringify(embedWorkerSource),
+  },
   legalComments: 'none',
   logLevel: 'info',
 })

@@ -29,8 +29,11 @@ Copiez ces fichiers dans `docs/assets/` :
 ```text
 velisp.min.js
 velisp-embed.js
-velisp-embed-worker.js
 ```
+
+`velisp-embed-worker.js` est optionnel : le composant embarque le worker dans un
+Blob. Copiez-le seulement si votre CSP interdit les workers `blob:` ; il faudra
+alors le référencer avec `data-worker`.
 
 Ajoutez le composant aux scripts du site :
 
@@ -61,6 +64,29 @@ Chaque bloc utilise son propre worker et chaque exécution repart d'un
 interpréteur neuf : les `setq` ne persistent pas d'une exécution à l'autre. Un
 programme est interrompu après 6 secondes. Les fonctions web du bac à sable
 (`alert`, `html`, etc.) ne sont pas branchées par défaut.
+
+## Depuis des URLs
+
+Vous pouvez éviter de copier les fichiers et charger directement les assets
+publiés :
+
+```toml
+extra_javascript = ["https://cglacet.github.io/velisp/assets/velisp-embed.js"]
+```
+
+Le composant charge alors `velisp.min.js` à côté du script, crée son worker
+depuis un Blob et n'a besoin d'aucun autre fichier. Pour utiliser un bundle
+ailleurs, ajoutez `data-bundle` :
+
+```html
+<velisp-repl data-bundle="https://example.com/velisp.min.js">
+  <textarea>(princ "Bonjour")</textarea>
+</velisp-repl>
+```
+
+Le bundle distant doit autoriser CORS. Si les workers `blob:` sont bloqués par
+la CSP de votre site, copiez `velisp-embed-worker.js` et passez son URL dans
+`data-worker`.
 
 ## Sortie standard
 
@@ -106,7 +132,7 @@ ne sont pas affichées.
 
 | Attribut | Effet |
 |---|---|
-| `data-worker` | URL du worker ; par défaut `velisp-embed-worker.js` à côté du script |
+| `data-worker` | URL d'un worker externe ; par défaut le worker est embarqué dans un Blob |
 | `data-bundle` | URL du bundle ; par défaut `velisp.min.js` à côté du script |
 | `data-run-label` | Libellé du bouton, par défaut `Exécuter` |
 | `data-status-label` | Texte de statut initial, par défaut `Prêt.` |
@@ -125,6 +151,6 @@ Exemple avec des assets servis depuis un autre dossier :
 </velisp-repl>
 ```
 
-Si le script est chargé depuis un CDN, vérifiez que le worker et le bundle sont
-accessibles avec les en-têtes CORS appropriés, ou utilisez `data-worker` et
-`data-bundle` pour pointer vers des fichiers locaux.
+Si le script est chargé depuis un CDN, le bundle doit être accessible avec les
+en-têtes CORS appropriés. `data-worker` n'est utile que pour imposer un worker
+externe, par exemple quand les workers `blob:` sont interdits.
